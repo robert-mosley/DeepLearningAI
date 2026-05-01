@@ -1,0 +1,12 @@
+{
+  "name": "deeplearningio-frontend",
+  "version": "1.0.0",
+  "description": "Node.js frontend for uploading evaluation files to DeepLearningIO FastAPI backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.4"
+  }
+}
