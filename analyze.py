@@ -1,6 +1,7 @@
-from openai import OpenAI
+import os
+from anthropic import Anthropic
 
-client = OpenAI()
+client = Anthropic(api_key=os.getenv('ANTHROPIC_API_KEY'))
 
 def analyze_failures(failures):
     failure_text = "\n".join(
@@ -17,9 +18,10 @@ def analyze_failures(failures):
     {failure_text}
     """
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
+    response = client.messages.create(
+        model="claude-3-5-sonnet-20241022",
+        max_tokens=1000,
         messages=[{"role": "user", "content": prompt}]
     )
 
-    return response.choices[0].message.content
+    return response.content[0].text
